@@ -54,3 +54,5 @@ li.yo{background:#fff3cd}
 #aviso{position:fixed;left:0;right:0;top:40%;text-align:center;font-size:44px;font-weight:700;color:#c4262e;-webkit-text-stroke:8px #fff;paint-order:stroke fill;pointer-events:none;z-index:4;padding:0 12px;line-height:1.05}
 #aviso.gr{font-size:120px;top:32%}
 #bMute{position:fixed;right:12px;top:max(12px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:20px;z-index:6;padding:0}
+#ayuda{margin:12px 0 0;font-size:14px;line-height:1.35;background:#fff3cd;border-radius:12px;padding:8px 10px}
+#res li{gap:6px}#res li .p{width:22px}#res .n{font-size:15px}

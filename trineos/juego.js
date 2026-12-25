@@ -140,7 +140,7 @@ function chispa(x,d,n,c){for(let i=0;i<n;i++)car.part.push({x,d,vx:(Math.random(
 /* ---------- simulación ---------- */
 let envT=0;
 function paso(dt,t){const y=car.yo,c=(t-car.t0)/1000;
- if(c<0){const k=Math.ceil(-c);if(k!==car.cuenta){car.cuenta=k;if(k<=3){aviso(String(k),0,1);son.cuenta()}else aviso('¡Preparados!')}}
+ if(c<0){const k=Math.ceil(-c);if(k!==car.cuenta){car.cuenta=k;if(k<=3){aviso(String(k),0,1);son.cuenta()}else aviso('Deslizá para manejar')}}
  else{if(car.cuenta!==0){car.cuenta=0;aviso('¡Ya!',800,1);son.ya();vib(80)}
   if(!y.fin){
    if(tec)y.obj=lim(y.obj+tec*330*dt,24,W-24);

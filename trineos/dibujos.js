@@ -1,7 +1,7 @@
 'use strict';
 // Personajes propios, dibujados a mano con canvas.
 const PERS=[
- {id:'gato',n:'Gato naranja'},{id:'collie',n:'Border collie'},{id:'carpincho',n:'Carpincho'},{id:'reno',n:'Reno'},
+ {id:'gato',n:'Gato naranja'},{id:'collie',n:'Border collie'},{id:'negro',n:'Perro negro'},{id:'carpincho',n:'Carpincho'},{id:'reno',n:'Reno'},
  {id:'pinguino',n:'Pingüino'},{id:'oso',n:'Oso polar'},{id:'nieve',n:'Muñeco de nieve'},{id:'duende',n:'Duende'}];
 const COL=['#c4262e','#1c7a4d','#2f6fb5','#8a3fa0','#e08a00','#d4478a','#16858c','#6b4a2f','#4b57c9','#7c8b12'];
 const INK='#1b2238';
@@ -29,6 +29,14 @@ const CARA={
   for(const s of[-1,1]){el(g,s*10,-6,3.9,4,'#b8682a');el(g,s*10,-6,2.1,2.6,'#120c08');el(g,s*10+1,-7.4,1.1,1.1,'#fff')}
   g.beginPath();g.moveTo(-8,5.6);g.quadraticCurveTo(0,8.4,8,5.6);g.quadraticCurveTo(6.5,16.5,0,16.5);g.quadraticCurveTo(-6.5,16.5,-8,5.6);g.closePath();g.fillStyle='#4a1f24';g.fill();el(g,0,12.4,4.2,3.6,'#ef8193');
   el(g,0,2.4,5.2,3.9,'#1b1517');el(g,-1.5,1.2,1.5,.9,'#8d8488')},
+ negro(g){const k='#1f2027';
+  for(const s of[-1,1]){g.beginPath();g.moveTo(s*8,-20);g.quadraticCurveTo(s*20,-29,s*25,-16);g.quadraticCurveTo(s*28,-6,s*22,-3);g.quadraticCurveTo(s*17,-9,s*12,-13);g.closePath();g.fillStyle='#0f1015';g.fill()}
+  el(g,0,-5,18.5,18,k);el(g,0,-14,8,6,'#2c2e38');
+  el(g,0,6,13,9.6,'#c9ccd4');el(g,-5,7,8,7.4,'#eceef2');el(g,5,7,8,7.4,'#eceef2');el(g,0,-1,7,5.4,'#4a4d59');
+  for(const[x,y]of[[-9,4],[-7,8],[-10,8],[9,4],[7,8],[10,8]])el(g,x,y,.8,.8,'#6d7180');
+  for(const s of[-1,1]){el(g,s*9,-7.5,4.4,4.6,'#0f1015');el(g,s*9,-7.5,3.7,3.9,'#d98a35');el(g,s*9,-7.5,2,2.4,'#120c08');el(g,s*9+1,-9,1.1,1.1,'#fff')}
+  el(g,0,2,7,5.2,'#14151b');el(g,-3,3,1.6,1.2,'#000');el(g,3,3,1.6,1.2,'#000');el(g,-1.8,-.6,2.2,1.1,'#6b7083');
+  lin(g,[[0,7],[0,9.5]],INK,1.6);boca(g,9.5,7)},
  carpincho(g){const b='#a06a3c';
   for(const s of[-1,1]){el(g,s*14,-20,5,5,'#7b4d29');el(g,s*14,-19,2.6,2.6,'#5c381c')}
   g.beginPath();g.roundRect(-18,-23,36,38,14);g.fillStyle=b;g.fill();
@@ -50,19 +58,19 @@ const CARA={
   g.beginPath();g.moveTo(-19,-10);g.quadraticCurveTo(-13,-37,15,-41);g.quadraticCurveTo(12,-28,19,-10);g.closePath();g.fillStyle='#23905a';g.fill();
   g.beginPath();g.roundRect(-21,-14,42,7,3.5);g.fillStyle='#c4262e';g.fill();el(g,16,-41,4.6,4.6,'#ffd35a')}
 };
-const PELO={gato:'#e58a3c',collie:'#1d1f27',carpincho:'#a06a3c',reno:'#9b623a',pinguino:'#26375f',oso:'#f2f5fa',nieve:'#fbfdff',duende:'#23905a'};
-const PANZA={gato:'#fff1dd',collie:'#fff',carpincho:'#b98253',reno:'#dcb189',pinguino:'#fff',oso:'#fff',nieve:'#fff',duende:'#1b7347'};
+const PELO={negro:'#1f2027',gato:'#e58a3c',collie:'#1d1f27',carpincho:'#a06a3c',reno:'#9b623a',pinguino:'#26375f',oso:'#f2f5fa',nieve:'#fbfdff',duende:'#23905a'};
+const PANZA={negro:'#1f2027',gato:'#fff1dd',collie:'#fff',carpincho:'#b98253',reno:'#dcb189',pinguino:'#fff',oso:'#fff',nieve:'#fff',duende:'#1b7347'};
 // Trineo con personaje, mirando al frente (baja hacia la cámara)
 function trineo(g,ch,col,x,y,e,rot){
  g.save();g.translate(x,y);g.scale(e,e);g.rotate(rot||0);
  for(const s of[-1,1])lin(g,[[s*17,6],[s*18,27],[s*14,32]],'#7d8aa3',3.6);
- el(g,0,8,15,16,PELO[ch]);el(g,0,11,9,13,PANZA[ch]);
+ el(g,0,8,15,16,PELO[ch]);el(g,0,11,9,13,PANZA[ch]);if(ch==='negro'){lin(g,[[0,2],[0,15]],'#f4f1e6',5);lin(g,[[-7,10],[7,10]],'#f4f1e6',4.5)}
  g.save();g.translate(0,-15);CARA[ch](g);g.restore();
  if(ch==='gato'){lin(g,[[-11,1],[0,4.5],[11,1]],INK,4);for(const x of[-7,-2,3,8])el(g,x,4-Math.abs(x)*.28,1.5,1.2,'#f2d64b');el(g,0,9.5,4,4,'#15171f')}
  else{lin(g,[[-13,3],[0,7],[13,3]],col,6);lin(g,[[8,6],[11,14]],col,5)}
  g.beginPath();g.moveTo(-23,13);g.quadraticCurveTo(0,20,23,13);g.lineTo(19,27);g.quadraticCurveTo(0,34,-19,27);g.closePath();g.fillStyle=col;g.fill();
  lin(g,[[-21,15],[0,18.6],[21,15]],'#ffd35a',2.4);
- for(const s of[-1,1]){el(g,s*12,13,5,4,ch==='collie'?'#fff':ch==='nieve'?'#6b4a2f':ch==='duende'?'#f3c39c':PELO[ch]);if(ch==='collie')for(const q of[-2,.4,2.6])el(g,s*12+q,12+Math.abs(q)*.5,.9,.8,'#3a3d49')}
+ for(const s of[-1,1]){el(g,s*12,13,5,4,ch==='collie'||ch==='negro'?'#fff':ch==='nieve'?'#6b4a2f':ch==='duende'?'#f3c39c':PELO[ch]);if(ch==='collie')for(const q of[-2,.4,2.6])el(g,s*12+q,12+Math.abs(q)*.5,.9,.8,'#3a3d49')}
  g.restore()}
 function retrato(ch,px){const c=document.createElement('canvas');c.width=c.height=px||120;const g=c.getContext('2d');g.scale(c.width/72,c.width/72);g.translate(36,45);CARA[ch](g);return c}
 function pino(g,x,y,e){g.save();g.translate(x,y);g.scale(e,e);el(g,0,3,17,5,'#a9bfdf');g.fillStyle='#6b4a2f';g.fillRect(-4,-8,8,11);

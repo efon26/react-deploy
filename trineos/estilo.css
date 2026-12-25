@@ -57,3 +57,9 @@ li.yo{background:#fff3cd}
 #ayuda{margin:12px 0 0;font-size:14px;line-height:1.35;background:#fff3cd;border-radius:12px;padding:8px 10px}
 #res li{gap:6px}#res li .p{width:22px}#res .n{font-size:15px}
 #lista .ms{font-size:12px;font-weight:400;flex:none}
+.lp{margin:2px 0 6px}
+.pistas{display:flex;gap:8px;margin-bottom:12px}
+.pistas button{flex:1;min-width:0;padding:4px 4px 7px;border:3px solid transparent;border-radius:14px;background:#e6effb;font-family:inherit;font-weight:700;font-size:13px;color:#17315c;cursor:pointer}
+.pistas button[aria-pressed=true]{border-color:#c4262e;background:#fff3cd}
+.pistas button:disabled{cursor:default}.pistas button:disabled:not([aria-pressed=true]){opacity:.45}
+.pistas canvas{display:block;width:100%;border-radius:9px;margin-bottom:5px}

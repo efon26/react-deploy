@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Carrera de trineos</title>
+<meta name="description" content="Carrera de trineos navideña para jugar en familia, cada uno desde su celular.">
+<meta property="og:title" content="🛷 Carrera de trineos">
+<meta property="og:description" content="Entrá desde tu celular, elegí personaje y corré.">
+<meta name="theme-color" content="#0d2244">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛷</text></svg>">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="inicio" class="pant">
+  <h1>Carrera de<br><b>trineos</b></h1>
+  <div class="caja">
+    <p class="lbl">Elegí tu personaje</p>
+    <div id="pers"></div>
+    <input id="nom" maxlength="12" placeholder="Apodo (opcional)" autocomplete="off" autocapitalize="words" aria-label="Apodo">
+    <div id="conCod" hidden>
+      <button id="bEntrarCod" class="rojo"></button>
+      <button id="bOtra" class="link">Usar otro código</button>
+    </div>
+    <div id="sinCod">
+      <button id="bCrear" class="rojo">Crear sala</button>
+      <div class="fila"><input id="cod" maxlength="4" placeholder="Código" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de sala"><button id="bEntrar" class="verde">Entrar</button></div>
+    </div>
+    <p id="err" role="alert"></p>
+  </div>
+</div>
+
+<div id="sala" class="pant" hidden>
+  <div class="caja">
+    <p class="lbl">Código de la sala</p>
+    <div id="codG"></div>
+    <div id="qr"></div>
+    <button id="bInv" class="verde">Invitar a la familia</button>
+    <p id="con" role="status"></p>
+    <ul id="lista"></ul>
+    <button id="bLargar" class="rojo">¡Largar!</button>
+    <p id="espera"></p>
+    <button id="bSalir" class="link">Cambiar personaje o salir</button>
+  </div>
+</div>
+
+<div id="hud" hidden>
+  <div id="barra"></div>
+  <div id="pos"></div>
+  <button id="bBola" aria-label="Tirar bola de nieve"><span>❄️</span><i id="nBola">0</i></button>
+  <button id="bTurbo" aria-label="Turbo"><span>🚀</span><i id="nTurbo">1</i></button>
+</div>
+<div id="aviso"></div>
+
+<div id="fin" class="pant" hidden>
+  <div class="caja">
+    <h2 id="finT"></h2>
+    <ol id="res"></ol>
+    <button id="bRev" class="rojo">¡Revancha!</button>
+    <p id="espera2"></p>
+    <button id="bSala" class="link">Volver a la sala</button>
+  </div>
+</div>
+<button id="bMute" aria-label="Sonido">🔊</button>
+
+<script src="mqtt.min.js"></script>
+<script src="qrcode.js"></script>
+<script src="dibujos.js"></script>
+<script src="red.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>

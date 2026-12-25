@@ -39,11 +39,12 @@ $('bEntrar').onclick=()=>{const c=limpia($('cod').value);if(c.length<4){$('err')
 $('cod').onkeydown=e=>{if(e.key==='Enter')$('bEntrar').click()};
 function entrar(c,cre){audio();$('err').textContent='';guard('tri_nom',minom());document.activeElement&&document.activeElement.blur();
  sala=c;creador=cre;if(cre)guard('tri_cre',c);entre=Date.now();pares.clear();history.replaceState(null,'',location.pathname+location.search+'#'+c);Red.sala(c);
- $('codG').textContent=c;const q=qrcode(0,'M');q.addData(location.href);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
+ $('codG').textContent=c;const q=qrcode(0,'M');q.addData(enlace());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
  ver('sala');presencia();setTimeout(presencia,700);despierto()}
+const enlace=()=>location.origin+location.pathname+'#'+sala;
 function salir(){if(sala)Red.env({t:'chau'});sala=null;Red.sala(null);car=null;ver('inicio');codUrl=limpia(location.hash.slice(1));pIni()}
 $('bSalir').onclick=salir;
-$('bInv').onclick=async()=>{const u=location.href,t='¡Carrera de trineos! Entrá desde tu celular (sala '+sala+')';
+$('bInv').onclick=async()=>{const u=enlace(),t='¡Carrera de trineos! Entrá desde tu celular (sala '+sala+')';
  if(navigator.share){try{await navigator.share({title:'Carrera de trineos',text:t,url:u});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(t+' '+u);$('bInv').textContent='Link copiado'}catch(e){$('bInv').textContent='Copiá el link de arriba del navegador'}
  setTimeout(()=>$('bInv').textContent='Invitar a la familia',2500)};
@@ -98,7 +99,7 @@ function pista(s){const R=rnd(s),o=[];const xs=[50,115,180,245,310];let y=900,i=
   else{const c=k<.45-pr*.2?1:k<.93-pr*.13?2:3;let puesto=0;
    for(let q=0;q<c;q++){const z=R();if(z<.22&&!puesto&&c<3){o.push({k:'tronco',x:lim(ord[q],85,275),y:y+j()});puesto=1}else o.push({k:z<.68?'pino':'roca',x:ord[q]+j()*.6,y:y+j()})}
    if(R()<.62)o.push({k:R()<.62?'regalo':'bola',x:ord[4],y:y+(R()-.5)*50})}
-  y+=235-pr*65+R()*70;i++}
+  y+=205-pr*55+R()*55;i++}
  o.sort((a,b)=>a.y-b.y);o.forEach((a,i)=>a.i=i);return o}
 
 function empezar(id,s,en,js){audio();
@@ -189,7 +190,7 @@ function dibujar(t,dt){
   franja(Y(60),0);franja(Y(LARGO),1);
   for(const o of car.obs){const yy=Y(o.y);if(yy<-60)continue;if(yy>vh+60)break;if(car.usado.has(o.i)&&(o.k==='regalo'||o.k==='bola'))continue;
    if(o.k==='rampa')rampa(g,o.x,yy);else if(o.k==='regalo')regalo(g,o.x,yy,t/1000,o.i);else if(o.k==='bola')bola(g,o.x,yy,t/1000)}
-  if(Y(LARGO)<vh+320)arbol(180,Y(LARGO)+265,t);
+  if(Y(LARGO)<vh+20)arbol(180,Y(LARGO)+345,t);
   const cosas=[];for(const o of car.obs){const yy=Y(o.y);if(yy>-60&&yy<vh+60&&/pino|roca|tronco/.test(o.k))cosas.push([o.y,()=>o.k==='pino'?pino(g,o.x,yy+8,1.05):o.k==='roca'?roca(g,o.x,yy):tronco(g,o.x,yy)])}
   for(const r of car.riv.values()){const yy=Y(r.d);if(yy<-70||yy>vh+70||!r.hay&&car.cuenta===0)continue;cosas.push([r.d-1,()=>{const a=r.e===3?18:0;g.globalAlpha=.9;if(r.e===1)estela(r.x,yy);el(g,r.x,yy+30,22,6,'#a9bfdf');trineo(g,r.ch,r.col,r.x,yy-a,.86,r.e===2?Math.sin(t/60)*.4:0);g.globalAlpha=1;etiqueta(rot(r),r.x,yy-a-52)}])}
   cosas.push([y.d,()=>{const yy=Y(y.d),h=y.aire>0?Math.sin((1-y.aire/.95)*Math.PI)*46:0;if(y.turbo>0)estela(y.x,yy);el(g,y.x,yy+31,24-h*.15,7,'#a9bfdf');g.globalAlpha=y.inm>0&&y.golpe<=0&&(t/90|0)%2?.55:1;trineo(g,y.ch,y.col,y.x,yy-h,1+h/220,y.golpe>0?Math.sin(t/50)*.45:y.rot);g.globalAlpha=1}]);

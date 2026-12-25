@@ -4,7 +4,7 @@
 const Red=(()=>{
  const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
  const q=new URLSearchParams(location.search);
- const SERV=LOCAL&&q.get('b')?q.get('b').split(','):['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+ const SERV=LOCAL&&q.get('b')?q.get('b').split(','):['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://public:public@public.cloud.shiftr.io'];
  const BASE='carrera-trineos-navidad-k7q2/v1/',PID='carrera-trineos-navidad-k7q2-v1-';
  let cls=[],cod=null,cb=()=>{},n=Date.now(),vistos=new Map(),yo='';
  function nuevo(id,m){ // devuelve true si el mensaje no se había visto
@@ -14,7 +14,8 @@ const Red=(()=>{
  function conectar(id,alRecibir){
   yo=id;cb=alRecibir;
   SERV.forEach((u,i)=>{
-   let c;try{c=mqtt.connect(u,{clientId:'tri_'+id+'_'+i+Math.random().toString(36).slice(2,7),clean:true,timerVariant:'native',keepalive:20,reconnectPeriod:1200,connectTimeout:7000,resubscribe:false,queueQoSZero:false})}catch(e){return}
+   let c;const cr=/\/\/(\w+):(\w+)@/.exec(u),o=cr?{username:cr[1],password:cr[2]}:{};if(cr)u=u.replace(cr[1]+':'+cr[2]+'@','');
+   try{c=mqtt.connect(u,{...o,clientId:'tri_'+id+'_'+i+Math.random().toString(36).slice(2,7),clean:true,timerVariant:'native',keepalive:20,reconnectPeriod:1200,connectTimeout:7000,resubscribe:false,queueQoSZero:false})}catch(e){return}
    c.on('connect',()=>{if(cod)c.subscribe(BASE+cod+'/+')});
    c.on('message',(t,b)=>{const p=t.slice(BASE.length).split('/');if(p[0]!==cod||p[1]===yo||b.length>3000)return;
     let m;try{m=JSON.parse(b.toString())}catch(e){return}if(nuevo(p[1],m))cb(p[1],m)});
@@ -42,4 +43,4 @@ const Red=(()=>{
   const d={i:yo,m:JSON.parse(s)};try{if(puente)for(const h of hijos)h.open&&h.send(d);else if(con&&con.open)con.send(d)}catch(e){}}
  const ok=()=>cls.filter(k=>k.connected).length+(puente||con?1:0);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)return;cls.forEach(k=>{if(!k.connected)k.reconnect()});if(cod&&puede()&&(!peer||peer.disconnected||!puente&&!con))reintentar(gen,200)});
- return{conectar,sala,env,ok,LOCAL,det:()=>'mqtt '+cls.filter(k=>k.connected).length+', directo '+(puente?'puente con '+hijos.size:con?'sí':'no')}})();
+ return{conectar,sala,env,ok,LOCAL,det:()=>'mqtt '+cls.map(k=>k.connected?1:0).join('')+', directo '+(puente?'puente con '+hijos.size:con?'sí':'no')}})();

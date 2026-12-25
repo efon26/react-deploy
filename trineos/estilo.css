@@ -9,11 +9,11 @@ h1 b{font-size:58px;letter-spacing:-1px;color:#ffd35a}
 h2{margin:0 0 10px;text-align:center;font-size:27px;line-height:1.1;color:#c4262e}
 .caja{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:390px;box-shadow:0 7px 0 #b9cdea;text-align:center}
 .lbl{margin:0 0 8px;font-weight:700}
-#pers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-#pers button{background:#e6effb;border:3px solid transparent;border-radius:14px;padding:2px 0 5px;font-family:inherit;font-weight:700;font-size:13px;line-height:1.1;color:#17315c;min-width:0;display:flex;flex-direction:column;align-items:center}
+#pers{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px}
+#pers button{flex:0 0 calc(25% - 6px);background:#e6effb;border:3px solid transparent;border-radius:14px;padding:2px 0 5px;font-family:inherit;font-weight:700;font-size:12px;line-height:1.1;color:#17315c;min-width:0;display:flex;flex-direction:column;align-items:center}
 #pers button[aria-pressed=true]{border-color:#c4262e;background:#fff3cd}
-#pers canvas{width:68px;height:68px;display:block}
-#pers span{min-height:16px;display:flex;align-items:center}
+#pers canvas{width:62px;height:62px;display:block}
+#pers span{min-height:27px;display:flex;align-items:center}
 input{width:100%;font-family:inherit;font-weight:700;font-size:17px;border:2px solid #b9cdea;border-radius:13px;padding:12px;text-align:center;color:#17315c;background:#fff;margin-bottom:10px;-webkit-user-select:text;user-select:text}
 input:focus{outline:3px solid #ffd35a;border-color:#17315c}
 #cod{text-transform:uppercase;letter-spacing:3px;margin:0;min-width:0;flex:1}#cod::placeholder{letter-spacing:0;text-transform:none}

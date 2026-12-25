@@ -72,12 +72,12 @@ async function alDia(){if(modo!=='inicio'&&modo!=='sala'||Red.LOCAL||PRUEBA)retu
 alDia();setInterval(()=>{if(modo==='sala')alDia()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)alDia()});
 
 /* ---------- presencia y sala ---------- */
-function presencia(){if(!sala)return;Red.env({t:'p',ve:8,pt:tema,pi:demora,nom:minom(),ch,cr:creador?1:0,en:entre,mo:modo,ca:car?car.id:'',fi:car&&car.yo.fin||0})}
+function presencia(){if(!sala)return;Red.env({t:'p',ve:9,pt:tema,pi:demora,nom:minom(),ch,cr:creador?1:0,en:entre,mo:modo,ca:car?car.id:'',fi:car&&car.yo.fin||0})}
 setInterval(presencia,1500);
 function vivos(){const t=ahora();return[...pares.values()].filter(p=>t-p.visto<7000)}
 function lider(){const a=[{id:yo,cr:creador,en:entre,nom:minom(),ch},...vivos()];a.sort((x,y)=>(y.cr?1:0)-(x.cr?1:0)||x.en-y.en||(x.id<y.id?-1:1));return a[0]}
 function item(p,cl){const l=document.createElement('li');if(p.id===yo)l.className='yo';l.append(retrato(p.ch,88));const s=document.createElement('span');s.className='n';s.textContent=rot(p)+(p.id===yo?' (vos)':'');l.append(s);return l}
-const viejos=()=>vivos().filter(p=>p.ve<8).map(rot),veMin=()=>vivos().reduce((a,p)=>Math.min(a,p.ve),9),pistaOk=()=>veMin()<VE_MIN[tema]?0:tema;
+const viejos=()=>vivos().filter(p=>p.ve<9).map(rot),veMin=()=>vivos().reduce((a,p)=>Math.min(a,p.ve),99),pistaOk=()=>veMin()<VE_MIN[tema]?0:tema;
 // Elección de pista: elige quien larga y los demás la ven
 document.querySelectorAll('.pistas').forEach(d=>PISTAS.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.dataset.p=i;b.append(muestra(i));const e=document.createElement('span');e.textContent=n;b.append(e);b.onclick=()=>{if(lider().id!==yo)return;tema=i;guard('tri_pista',String(i));pPistas();presencia()};d.append(b)}));
 function muestra(i){const c=document.createElement('canvas');c.width=240;c.height=88;const g=c.getContext('2d');g.scale(1.6,1.6);g.fillStyle=CP[i][2];g.fillRect(0,0,150,55);SOM=CP[i][0];g.save();

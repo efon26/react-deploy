@@ -26,8 +26,9 @@ input:focus{outline:3px solid #ffd35a;border-color:#17315c}
 button:focus-visible{outline:3px solid #ffd35a;outline-offset:2px}
 .link{background:none;border:0;color:#17315c;font-family:inherit;font-weight:700;font-size:15px;text-decoration:underline;padding:12px 10px 0;cursor:pointer}
 #err{color:#b01820;font-weight:700;margin:8px 0 0}#err:empty{display:none}
-#codG{font-size:54px;font-weight:700;letter-spacing:9px;padding-left:9px;line-height:1;color:#c4262e}
-#qr{width:132px;margin:8px auto 12px}#qr svg{display:block;width:100%;height:auto}
+#codG{font-size:42px;font-weight:700;letter-spacing:4px;padding-left:4px;margin-bottom:10px;line-height:1;color:#c4262e}
+#qr{width:124px;flex:none}
+.cab{display:flex;gap:14px;align-items:center;justify-content:space-between}.cab>div:first-child{flex:1;min-width:0}.cab .lbl{margin-bottom:4px;font-size:15px}.cab .verde{padding:10px 8px;font-size:18px}#qr svg{display:block;width:100%;height:auto}
 #con,#espera,#espera2{margin:12px 0 0;font-size:15px;line-height:1.3}
 #con:empty,#espera:empty,#espera2:empty{display:none}
 #lista,#res{list-style:none;margin:12px 0;padding:0;text-align:left}
@@ -58,8 +59,8 @@ li.yo{background:#fff3cd}
 #res li{gap:6px}#res li .p{width:22px}#res .n{font-size:15px}
 #lista .ms{font-size:12px;font-weight:400;flex:none}
 .lp{margin:2px 0 6px}
-.pistas{display:flex;gap:8px;margin-bottom:12px}
-.pistas button{flex:1;min-width:0;padding:4px 4px 7px;border:3px solid transparent;border-radius:14px;background:#e6effb;font-family:inherit;font-weight:700;font-size:13px;color:#17315c;cursor:pointer}
+.pistas{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.pistas button{flex:1;min-width:0;padding:3px 3px 5px;border:3px solid transparent;border-radius:14px;background:#e6effb;font-family:inherit;font-weight:700;font-size:13px;color:#17315c;cursor:pointer}
 .pistas button[aria-pressed=true]{border-color:#c4262e;background:#fff3cd}
 .pistas button:disabled{cursor:default}.pistas button:disabled:not([aria-pressed=true]){opacity:.45}
-.pistas canvas{display:block;width:100%;border-radius:9px;margin-bottom:5px}
+.pistas canvas{display:block;width:100%;border-radius:9px;margin-bottom:3px}

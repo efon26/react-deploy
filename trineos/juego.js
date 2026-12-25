@@ -41,7 +41,7 @@ function entrar(c,cre){audio();$('err').textContent='';guard('tri_nom',minom());
  sala=c;creador=cre;if(cre)guard('tri_cre',c);entre=Date.now();pares.clear();history.replaceState(null,'',location.pathname+location.search+'#'+c);Red.sala(c);
  $('codG').textContent=c;const q=qrcode(0,'M');q.addData(enlace());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
  ver('sala');presencia();setTimeout(presencia,700);despierto()}
-const enlace=()=>location.origin+location.pathname+'#'+sala;
+const enlace=()=>location.origin+location.pathname+'?v='+VER+'#'+sala;
 function salir(){if(sala)Red.env({t:'chau'});sala=null;Red.sala(null);car=null;ver('inicio');codUrl=limpia(location.hash.slice(1));pIni()}
 $('bSalir').onclick=salir;
 $('bInv').onclick=async()=>{const u=enlace(),t='¡Carrera de trineos! Entrá desde tu celular (sala '+sala+')';
@@ -51,6 +51,11 @@ $('bInv').onclick=async()=>{const u=enlace(),t='¡Carrera de trineos! Entrá des
 let wl=null;async function despierto(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sala){despierto();presencia()}});
 function ver(m){modo=m;$('inicio').hidden=m!=='inicio';$('sala').hidden=m!=='sala';$('hud').hidden=m!=='carrera';$('fin').hidden=m!=='fin';if(m!=='carrera')aviso('');if(m==='sala')pSala()}
+
+// Si hay una versión más nueva publicada, recarga sola (solo en la pantalla de inicio)
+async function alDia(){if(modo!=='inicio'||Red.LOCAL||PRUEBA)return;try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
+ if(!/^\d+$/.test(v)||+v<=+VER||modo!=='inicio'||new URLSearchParams(location.search).get('v')===v)return;guard('tri_nom',minom());location.replace(location.pathname+'?v='+v+location.hash)}catch(e){}}
+alDia();document.addEventListener('visibilitychange',()=>{if(!document.hidden)alDia()});
 
 /* ---------- presencia y sala ---------- */
 function presencia(){if(!sala)return;Red.env({t:'p',nom:minom(),ch,cr:creador?1:0,en:entre,mo:modo,ca:car?car.id:'',fi:car&&car.yo.fin||0})}

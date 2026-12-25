@@ -56,3 +56,4 @@ li.yo{background:#fff3cd}
 #bMute{position:fixed;right:12px;top:max(12px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:20px;z-index:6;padding:0}
 #ayuda{margin:12px 0 0;font-size:14px;line-height:1.35;background:#fff3cd;border-radius:12px;padding:8px 10px}
 #res li{gap:6px}#res li .p{width:22px}#res .n{font-size:15px}
+#lista .ms{font-size:12px;font-weight:400;flex:none}

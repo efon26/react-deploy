@@ -23,16 +23,17 @@ const Red=(()=>{
 
  /* directo entre celulares: el primero que llega hace de puente para los demás */
  let ue='',peer=null,puente=false,con=null,hijos=new Set,gen=0,vis=0;
- const puede=()=>!LOCAL&&typeof Peer!=='undefined'&&window.RTCPeerConnection;
+ const PJ=LOCAL&&q.get('pj'),OPC=PJ?{host:PJ.split(':')[0],port:+PJ.split(':')[1],path:'/',config:{iceServers:[]}}:{};
+ const puede=()=>(!LOCAL||PJ)&&typeof Peer!=='undefined'&&window.RTCPeerConnection;
  function cerrar(){gen++;hijos.clear();con=null;puente=false;if(peer){try{peer.destroy()}catch(e){}}peer=null}
  function reintentar(g,ms){setTimeout(()=>{if(g===gen&&cod)serPuente()},ms+Math.random()*900)}
- function serPuente(){cerrar();if(!cod||!puede())return;const g=gen;let p;try{p=new Peer(PID+cod)}catch(e){return}peer=p;
+ function serPuente(){cerrar();if(!cod||!puede())return;const g=gen;let p;try{p=new Peer(PID+cod,OPC)}catch(e){return}peer=p;
   p.on('open',()=>{if(g!==gen)return;puente=true});
   p.on('connection',c=>{if(g!==gen||hijos.size>24)return c.close();c.on('open',()=>hijos.add(c));c.on('close',()=>hijos.delete(c));c.on('error',()=>hijos.delete(c));
    c.on('data',d=>{if(g!==gen||!d||!nuevo(d.i,d.m))return;for(const h of hijos)if(h!==c&&h.open)h.send(d);cb(d.i,d.m)})});
   p.on('disconnected',()=>{if(g===gen&&puente)try{p.reconnect()}catch(e){}});
   p.on('error',e=>{ue=e.type;if(g!==gen)return;if(e.type==='unavailable-id')serHijo();else if(!puente)reintentar(g,3000)})}
- function serHijo(){cerrar();if(!cod)return;const g=gen;let p;try{p=new Peer()}catch(e){return}peer=p;
+ function serHijo(){cerrar();if(!cod)return;const g=gen;let p;try{p=new Peer(OPC)}catch(e){return}peer=p;
   p.on('open',()=>{if(g!==gen)return;const c=p.connect(PID+cod,{reliable:true,serialization:'json'});let ab=false;
    c.on('open',()=>{if(g!==gen)return;ab=true;con=c});c.on('data',d=>{if(g===gen&&d&&nuevo(d.i,d.m))cb(d.i,d.m)});
    c.on('close',()=>{if(g===gen){con=null;reintentar(g,800)}});setTimeout(()=>{if(g===gen&&!ab)reintentar(g,300)},9000)});

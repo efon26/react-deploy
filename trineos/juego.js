@@ -38,8 +38,8 @@ function pMute(){$('bMute').textContent=mudo?'🔇':'🔊'}
 $('bMute').onclick=()=>{mudo=!mudo;guard('tri_mudo',mudo?'1':'0');pMute();audio()};pMute();
 
 /* ---------- pantalla de inicio ---------- */
-PERS.forEach(p=>{const b=document.createElement('button');b.type='button';b.append(retrato(p.id,150));const s=document.createElement('span');s.textContent=p.n;b.append(s);b.dataset.c=p.id;b.setAttribute('aria-label',p.n);b.onclick=()=>{ch=p.id;guard('tri_ch',ch);marca()};$('pers').append(b)});
-function marca(){document.querySelectorAll('#pers button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===ch))}marca();
+PERS.forEach(p=>{const b=document.createElement('button');b.type='button';b.append(retrato(p.id,150));const s=document.createElement('span');s.textContent=p.c||p.n;b.append(s);b.dataset.c=p.id;b.setAttribute('aria-label',p.n);b.onclick=()=>{ch=p.id;guard('tri_ch',ch);marca()};$('pers').append(b)});
+function marca(){document.querySelectorAll('#pers button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===ch));$('quien').textContent=nomPers(ch)}marca();
 $('nom').value=guard('tri_nom')||'';
 const limpia=s=>(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 let codUrl=limpia(location.hash.slice(1));
@@ -72,12 +72,12 @@ async function alDia(){if(modo!=='inicio'&&modo!=='sala'||Red.LOCAL||PRUEBA)retu
 alDia();setInterval(()=>{if(modo==='sala')alDia()},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)alDia()});
 
 /* ---------- presencia y sala ---------- */
-function presencia(){if(!sala)return;Red.env({t:'p',ve:7,pt:tema,pi:demora,nom:minom(),ch,cr:creador?1:0,en:entre,mo:modo,ca:car?car.id:'',fi:car&&car.yo.fin||0})}
+function presencia(){if(!sala)return;Red.env({t:'p',ve:8,pt:tema,pi:demora,nom:minom(),ch,cr:creador?1:0,en:entre,mo:modo,ca:car?car.id:'',fi:car&&car.yo.fin||0})}
 setInterval(presencia,1500);
 function vivos(){const t=ahora();return[...pares.values()].filter(p=>t-p.visto<7000)}
 function lider(){const a=[{id:yo,cr:creador,en:entre,nom:minom(),ch},...vivos()];a.sort((x,y)=>(y.cr?1:0)-(x.cr?1:0)||x.en-y.en||(x.id<y.id?-1:1));return a[0]}
 function item(p,cl){const l=document.createElement('li');if(p.id===yo)l.className='yo';l.append(retrato(p.ch,88));const s=document.createElement('span');s.className='n';s.textContent=rot(p)+(p.id===yo?' (vos)':'');l.append(s);return l}
-const viejos=()=>vivos().filter(p=>p.ve<7).map(rot),veMin=()=>vivos().reduce((a,p)=>Math.min(a,p.ve),9),pistaOk=()=>veMin()<VE_MIN[tema]?0:tema;
+const viejos=()=>vivos().filter(p=>p.ve<8).map(rot),veMin=()=>vivos().reduce((a,p)=>Math.min(a,p.ve),9),pistaOk=()=>veMin()<VE_MIN[tema]?0:tema;
 // Elección de pista: elige quien larga y los demás la ven
 document.querySelectorAll('.pistas').forEach(d=>PISTAS.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.dataset.p=i;b.append(muestra(i));const e=document.createElement('span');e.textContent=n;b.append(e);b.onclick=()=>{if(lider().id!==yo)return;tema=i;guard('tri_pista',String(i));pPistas();presencia()};d.append(b)}));
 function muestra(i){const c=document.createElement('canvas');c.width=240;c.height=88;const g=c.getContext('2d');g.scale(1.6,1.6);g.fillStyle=CP[i][2];g.fillRect(0,0,150,55);SOM=CP[i][0];g.save();
@@ -88,7 +88,7 @@ let firma='';
 function pSala(){if(modo!=='sala')return;const v=vivos(),a=[{id:yo,nom:minom(),ch},...v.sort((x,y)=>x.en-y.en)],L=lider(),corren=v.some(p=>p.mo==='carrera');
  const vj=viejos(),f=JSON.stringify([a.map(p=>[p.id,p.nom,p.ch,Math.round((p.id===yo?demora:p.pi||0)/20)]),L.id,corren,Red.ok()>0,vj,tema]);if(f===firma&&$('lista').children.length)return;firma=f;
  $('lista').replaceChildren(...a.map(p=>{const l=item(p),z=p.id===yo?demora:p.pi;if(z>0){const e=document.createElement('span');e.className='ms';e.textContent=z+' ms';l.append(e)}return l}));
- $('con').textContent=!Red.ok()?'Conectando…':vj.length?vj.join(' y ')+(vj.length>1?' tienen':' tiene')+' una versión vieja del juego. Hay que recargar la página para correr en todas las pistas.':'';pPistas();
+ $('con').textContent=!Red.ok()?'Conectando…':vj.length?vj.join(' y ')+(vj.length>1?' tienen':' tiene')+' una versión vieja del juego. Hay que recargar la página para ver todos los personajes y pistas.':'';pPistas();
  const soy=L.id===yo;$('bLargar').hidden=!soy;$('bLargar').disabled=corren;$('bLargar').textContent=a.length>1?'¡Largar!':'Practicar solo';
  $('espera').textContent=corren?'Hay una carrera en curso. Entrás en la próxima.':soy?(a.length>1?'Son '+a.length+'. Largá cuando estén todos.':'Todavía no entró nadie más.'):'Larga '+rot(L)+' cuando estén todos.'}
 setInterval(()=>{pSala();if(modo==='fin')pFin()},500);

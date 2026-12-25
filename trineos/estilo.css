@@ -4,16 +4,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d2244;font-family:"T
 #c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .pant{position:fixed;inset:0;overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;z-index:5}
 .pant>:first-child{margin-top:auto}.pant>:last-child{margin-bottom:auto}
-h1{color:#fff;text-align:center;font-size:25px;line-height:.95;margin:0 0 16px;font-weight:700;text-shadow:0 3px 0 #081731}
+h1{color:#fff;text-align:center;font-size:25px;line-height:.95;margin:0 0 12px;font-weight:700;text-shadow:0 3px 0 #081731}
 h1 b{font-size:58px;letter-spacing:-1px;color:#ffd35a}
 h2{margin:0 0 10px;text-align:center;font-size:27px;line-height:1.1;color:#c4262e}
 .caja{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:390px;box-shadow:0 7px 0 #b9cdea;text-align:center}
 .lbl{margin:0 0 8px;font-weight:700}
-#pers{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px}
-#pers button{flex:0 0 calc(25% - 6px);background:#e6effb;border:3px solid transparent;border-radius:14px;padding:2px 0 5px;font-family:inherit;font-weight:700;font-size:12px;line-height:1.1;color:#17315c;min-width:0;display:flex;flex-direction:column;align-items:center}
+#pers{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:0 -8px 12px}#quien{color:#c4262e}
+#pers button{flex:0 0 calc((100% - 20px)/5);background:#e6effb;border:2px solid transparent;border-radius:12px;padding:1px 0 4px;font-family:inherit;font-weight:700;font-size:11px;white-space:nowrap;line-height:1.1;color:#17315c;min-width:0;display:flex;flex-direction:column;align-items:center}
 #pers button[aria-pressed=true]{border-color:#c4262e;background:#fff3cd}
-#pers canvas{width:62px;height:62px;display:block}
-#pers span{min-height:27px;display:flex;align-items:center}
+#pers canvas{width:50px;height:50px;display:block}
+
 input{width:100%;font-family:inherit;font-weight:700;font-size:17px;border:2px solid #b9cdea;border-radius:13px;padding:12px;text-align:center;color:#17315c;background:#fff;margin-bottom:10px;-webkit-user-select:text;user-select:text}
 input:focus{outline:3px solid #ffd35a;border-color:#17315c}
 #cod{text-transform:uppercase;letter-spacing:3px;margin:0;min-width:0;flex:1}#cod::placeholder{letter-spacing:0;text-transform:none}

@@ -1,4 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><title>Diag</title><pre id="l"></pre><script>
-const U=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt','wss://mqtt.eclipseprojects.io/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://ws.postman-echo.com/raw'];
-const t=performance.now();for(const u of U){const L=s=>document.getElementById('l').textContent+=Math.round(performance.now()-t)+' '+u+' '+s+'\n';try{const w=new WebSocket(u,u.includes('echo')?[]:'mqtt');w.onopen=()=>L('ABIERTO');w.onclose=e=>L('cerrado '+e.code)}catch(e){L(e.message)}}
-</script>
